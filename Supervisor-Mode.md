@@ -1,4 +1,10 @@
-One of the most useful features of FISS is the so-called ***supervisor mode***, which provides a high level mechanism for orchestrating the execution of interdependent Cromwell workflows, intermittently checkpointing the state of graph execution and fostering error recovery.  A key feature of supervisor mode is that it accepts 
+One of the most useful features of FISS is the so-called ***supervisor mode***, which provides a high level mechanism for orchestrating the execution of interdependent Cromwell workflows, intermittently checkpointing the state of graph execution and fostering error recovery.
+
+--- This was taken from https://confluence.broadinstitute.org/display/GDAC/FireCloud+Feature+Requests ---
+
+--- everything below needs editing/updating ---
+
+A key feature of supervisor mode is that it accepts 
 , specified as a directed acyclic graph using the DOT file format popularized in GraphViz 
 
 
