@@ -1,14 +1,9 @@
-One of the most useful features of FISS is the so-called ***supervisor mode***, which provides a high level mechanism for orchestrating the execution of interdependent Cromwell workflows, intermittently checkpointing the state of graph execution and fostering error recovery.
+Another useful feature that FISS adds to FireCloud interaction is the so-called ***supervise mode***, which provides a high level means of orchestrating the execution of interdependent FireCloud method configurations, [checkpointing](https://en.wikipedia.org/wiki/Application_checkpointing) the state of their execution, and fostering error recovery.  Here's an example of how supervise mode is used in the Broad GDAC to manage analysis runs:
+```
+ fissfc supervise --workspace analyses__2018_07_13 Analyses.dot
+```
+The last argument here, `Analyses.dot` specifies the relationships between the configured GDAC methods, in the form of a directed acyclic graph in the [DOT file language introduced in GraphViz](https://en.wikipedia.org/wiki/Graphviz).  
 
---- This was taken from https://confluence.broadinstitute.org/display/GDAC/FireCloud+Feature+Requests ---
-
---- everything below needs editing/updating ---
-
-A key feature of supervisor mode is that it accepts 
-, specified as a directed acyclic graph using the DOT file format popularized in GraphViz 
-
-
-This feature treats Cromwell workflows 
 Some tasks in the GDAC w domain have both required and optional inputs, such as the Aggregate_Molecular_Subtype_Clusters node in the Analyses workflow:
 
 http://gdac.broadinstitute.org/Analyses-DAG.html
@@ -16,7 +11,6 @@ http://gdac.broadinstitute.org/Analyses-DAG.html
 Any such task with optional inputs will not be launched by Firehose until 2 constraints are met:
 
 All of its required inputs are available
-
 No more of its optional inputs will ever become available
 
 To satisfy constraint (2) Firehose looks recursively backward on the DAG, and delays launching a downstream task until it determines that there are zero remaining optional upstream tasks that can possibly be launched or executed to successful completion. As described below, this feature has been very helpful when running the GDAC analysis workflow, and its absence from FireCloud—which requires that only constraint (1) be satisfied before launching a task— implies that the current GDAC Analyses workflow cannot be ported “as is” from Firehose to FireCloud; to run on FireCloud this workflow and/or tasks within it will need to be modified, perhaps substantially.  To understand how constraint (2) arose it’s helpful to examine (a) the structure of the data upon which the GDAC workflow operates, and (b) how that data is generally made available over time.
